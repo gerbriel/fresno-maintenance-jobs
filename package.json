@@ -1,0 +1,16 @@
+{
+  "name": "fresno-maintenance-jobs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily scraper for in-person maintenance/facilities jobs in the Fresno/Clovis area ($25+/hr).",
+  "scripts": {
+    "scrape": "node src/index.js",
+    "demo": "node src/index.js --demo",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
