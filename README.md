@@ -29,6 +29,7 @@ Sources (each is optional and fails gracefully — the run continues if one is d
 | **JSearch** (RapidAPI) | Yes — free tier | **Widest coverage** — aggregates Google for Jobs (Indeed, LinkedIn, ZipRecruiter, Glassdoor). |
 | **USAJobs** | Yes — free | Federal maintenance roles (VA hospital, federal buildings). |
 | **EdJoin** | No | Local school-district maintenance/custodial/grounds (Fresno & Clovis Unified). Best-effort scrape. |
+| **NEOGOV** | No | Local government jobs — City of Fresno, City of Clovis, Fresno County (pension, very in-person). Best-effort scrape. |
 
 Without any keys, the site still publishes a clearly-labeled **sample** page so it's never blank.
 Add at least the **Adzuna** or **JSearch** key for real results.

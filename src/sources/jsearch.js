@@ -8,9 +8,8 @@
 // then set:  JSEARCH_RAPIDAPI_KEY
 // Missing key -> source skipped.
 
-import { CONFIG } from '../config.js';
 import { getJson } from '../http.js';
-import { parseSalaryText, hourlyFromAnnual, stableId, snippet } from '../normalize.js';
+import { hourlyFromPeriod, stableId, snippet } from '../normalize.js';
 
 const HOST = 'jsearch.p.rapidapi.com';
 const BASE = `https://${HOST}/search`;
@@ -19,23 +18,6 @@ export const name = 'JSearch';
 
 export function enabled() {
   return Boolean(process.env.JSEARCH_RAPIDAPI_KEY);
-}
-
-// Convert JSearch's period-tagged pay into an hourly range.
-function wageFrom(min, max, period) {
-  if (!min && !max) return { wageKnown: false, hourlyMin: null, hourlyMax: null };
-  const lo = min || max;
-  const hi = max || min;
-  switch ((period || '').toUpperCase()) {
-    case 'HOUR':
-      return parseSalaryText(`$${lo}-$${hi} per hour`);
-    case 'WEEK':
-      return hourlyFromAnnual(lo * 52, hi * 52);
-    case 'MONTH':
-      return hourlyFromAnnual(lo * 12, hi * 12);
-    default: // YEAR or unspecified — hourlyFromAnnual infers by magnitude
-      return hourlyFromAnnual(lo, hi);
-  }
 }
 
 export async function fetchJobs() {
@@ -74,7 +56,7 @@ export async function fetchJobs() {
       const city = r.job_city || 'Fresno';
       const state = r.job_state || 'CA';
       const location = `${city}, ${state}`;
-      const wage = wageFrom(r.job_min_salary, r.job_max_salary, r.job_salary_period);
+      const wage = hourlyFromPeriod(r.job_min_salary, r.job_max_salary, r.job_salary_period);
       all.push({
         id: stableId('jsearch', r.job_id || url, r.job_title),
         title: r.job_title || '',

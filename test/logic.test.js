@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSalaryText, hourlyFromAnnual } from '../src/normalize.js';
+import { parseSalaryText, hourlyFromAnnual, hourlyFromPeriod } from '../src/normalize.js';
 import {
   isRelevantTitle, isLocal, passesWage, keepJob, dedupe, processJobs,
 } from '../src/filter.js';
@@ -41,6 +41,16 @@ test('hourlyFromAnnual', () => {
   const r = hourlyFromAnnual(52000, 62400);
   assert.equal(r.hourlyMin, 25);
   assert.equal(r.hourlyMax, 30);
+});
+
+test('hourlyFromPeriod: hour/month/year/week', () => {
+  assert.equal(hourlyFromPeriod(28, 34, 'HOUR').hourlyMin, 28);
+  assert.equal(hourlyFromPeriod(52000, 52000, 'YEAR').hourlyMin, 25); // 52000/2080
+  const month = hourlyFromPeriod(5000, 6000, 'MONTH'); // 60k-72k annual
+  assert.ok(Math.abs(month.hourlyMin - 28.85) < 0.05);
+  const week = hourlyFromPeriod(1000, 1000, 'WEEK'); // 52k annual
+  assert.equal(week.hourlyMin, 25);
+  assert.equal(hourlyFromPeriod(null, null, 'HOUR').wageKnown, false);
 });
 
 test('isRelevantTitle keeps maintenance, drops software', () => {

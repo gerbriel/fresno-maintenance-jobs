@@ -58,6 +58,30 @@ export function parseSalaryText(text) {
   };
 }
 
+// For sources that give a numeric min/max plus a pay period (HOUR/WEEK/
+// MONTH/YEAR), e.g. JSearch and NEOGOV. Normalizes everything to hourly.
+export function hourlyFromPeriod(min, max, period) {
+  if (!min && !max) return { hourlyMin: null, hourlyMax: null, wageKnown: false };
+  const lo = min || max;
+  const hi = max || min;
+  switch (String(period || '').toUpperCase()) {
+    case 'HOUR':
+    case 'HOURLY':
+      return parseSalaryText(`$${lo}-$${hi} per hour`);
+    case 'DAY':
+    case 'DAILY':
+      return hourlyFromAnnual(lo * 260, hi * 260);
+    case 'WEEK':
+    case 'WEEKLY':
+      return hourlyFromAnnual(lo * 52, hi * 52);
+    case 'MONTH':
+    case 'MONTHLY':
+      return hourlyFromAnnual(lo * 12, hi * 12);
+    default: // YEAR / annual / unspecified — hourlyFromAnnual infers by magnitude
+      return hourlyFromAnnual(lo, hi);
+  }
+}
+
 // For sources that give numeric annual min/max (e.g. Adzuna).
 export function hourlyFromAnnual(min, max) {
   const vals = [min, max].filter((n) => typeof n === 'number' && n > 0);

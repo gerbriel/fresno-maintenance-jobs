@@ -13,9 +13,10 @@ import * as adzuna from './sources/adzuna.js';
 import * as jsearch from './sources/jsearch.js';
 import * as usajobs from './sources/usajobs.js';
 import * as edjoin from './sources/edjoin.js';
+import * as neogov from './sources/neogov.js';
 import { DEMO_JOBS } from '../test/fixtures/demo-jobs.js';
 
-const SOURCES = [adzuna, jsearch, usajobs, edjoin];
+const SOURCES = [adzuna, jsearch, usajobs, edjoin, neogov];
 
 async function collect() {
   const raw = [];
