@@ -11,10 +11,9 @@ import { processJobs } from './filter.js';
 import { renderHtml, renderCsv } from './render.js';
 import * as adzuna from './sources/adzuna.js';
 import * as usajobs from './sources/usajobs.js';
-import * as craigslist from './sources/craigslist.js';
 import { DEMO_JOBS } from '../test/fixtures/demo-jobs.js';
 
-const SOURCES = [adzuna, usajobs, craigslist];
+const SOURCES = [adzuna, usajobs];
 
 async function collect() {
   const raw = [];

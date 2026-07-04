@@ -27,7 +27,6 @@ Sources (each is optional and fails gracefully — the run continues if one is d
 |---|---|---|
 | **Adzuna** | Yes — free, ~2 min | **Primary.** Best coverage + salary filtering. |
 | **USAJobs** | Yes — free | Federal maintenance roles (VA hospital, federal buildings). |
-| **Craigslist Fresno** | No | Bonus local gigs. Best-effort. |
 
 Without any keys, the site still publishes a clearly-labeled **sample** page so it's never blank.
 Add the Adzuna key for real results.
