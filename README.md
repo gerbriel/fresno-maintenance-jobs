@@ -25,10 +25,13 @@ Sources (each is optional and fails gracefully — the run continues if one is d
 
 | Source | Needs a key? | Notes |
 |---|---|---|
-| **Adzuna** | Yes — free, ~2 min | **Primary.** Best coverage + salary filtering. |
+| **Adzuna** | Yes — free, ~2 min | Best salary filtering. |
+| **JSearch** (RapidAPI) | Yes — free tier | **Widest coverage** — aggregates Google for Jobs (Indeed, LinkedIn, ZipRecruiter, Glassdoor). |
 | **USAJobs** | Yes — free | Federal maintenance roles (VA hospital, federal buildings). |
+| **EdJoin** | No | Local school-district maintenance/custodial/grounds (Fresno & Clovis Unified). Best-effort scrape. |
 
 Without any keys, the site still publishes a clearly-labeled **sample** page so it's never blank.
+Add at least the **Adzuna** or **JSearch** key for real results.
 Add the Adzuna key for real results.
 
 ---
@@ -51,8 +54,13 @@ Repo → **Settings → Pages → Build and deployment → Source: GitHub Action
    - `ADZUNA_APP_ID`
    - `ADZUNA_APP_KEY`
 
+*(Recommended)* For the widest coverage (Indeed/LinkedIn/ZipRecruiter via Google for Jobs), get a
+free key at https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch and add `JSEARCH_RAPIDAPI_KEY`.
+
 *(Optional)* For federal jobs, get a key at https://developer.usajobs.gov/APIRequest and add
 `USAJOBS_EMAIL` and `USAJOBS_KEY` the same way.
+
+*(No key needed)* EdJoin (local school-district jobs) runs automatically.
 
 ### 4. Run it
 Repo → **Actions → “Scrape & publish jobs” → Run workflow**. After it finishes, your page is at:
