@@ -151,9 +151,7 @@ export function renderHtml(jobs, meta = {}) {
 <body>
 <header>
   <h1>🔧 Maintenance Jobs — ${esc(CONFIG.areaLabel)}</h1>
-  <div class="sub">In-person roles, $${esc(CONFIG.minHourly)}/hr and up · for ${esc(
-    CONFIG.candidateName,
-  )}</div>
+  <div class="sub">In-person roles, $${esc(CONFIG.minHourly)}/hr and up</div>
 </header>
 <div class="wrap">
   <div class="controls">

@@ -1,6 +1,6 @@
 // Central configuration for the Fresno/Clovis maintenance-job scraper.
-// Tuned to Ignacio's resume: 10+ yrs industrial/facilities maintenance,
-// welding, forklift/OSHA, electrical & plumbing.
+// Tuned for an experienced maintenance technician: 10+ yrs industrial/
+// facilities maintenance, welding, forklift/OSHA, electrical & plumbing.
 
 export const CONFIG = {
   // Minimum acceptable pay. Listings priced below this (when pay is known)
@@ -71,6 +71,5 @@ export const CONFIG = {
   outDir: 'public',
 
   // Branding shown on the page.
-  candidateName: 'Ignacio',
   areaLabel: 'Fresno / Clovis',
 };
